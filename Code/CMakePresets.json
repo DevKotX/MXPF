@@ -1,0 +1,138 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": { "major": 3, "minor": 21, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja Multi-Config",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "MXPF_BUILD_TESTS": "ON",
+        "MXPF_BUILD_EXAMPLES": "OFF"
+      }
+    },
+    {
+      "name": "cross-base",
+      "hidden": true,
+      "inherits": "base",
+      "cacheVariables": {
+        "MXPF_BUILD_TESTS": "OFF"
+      }
+    },
+
+    {
+      "name": "windows-x64",
+      "displayName": "Windows x64 (MSVC)",
+      "inherits": "base",
+      "generator": "Visual Studio 17 2022",
+      "architecture": { "value": "x64", "strategy": "set" },
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" }
+    },
+
+    {
+      "name": "unix",
+      "displayName": "UnixLike (Linux / BSD)",
+      "inherits": "base",
+      "condition": {
+        "type": "inList",
+        "string": "${hostSystemName}",
+        "list": ["Linux", "FreeBSD", "OpenBSD", "NetBSD"]
+      }
+    },
+
+    {
+      "name": "darwin-macos",
+      "displayName": "Darwin - macOS (universal)",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_OSX_ARCHITECTURES": "arm64;x86_64",
+        "CMAKE_OSX_DEPLOYMENT_TARGET": "12.0"
+      },
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Darwin" }
+    },
+    {
+      "name": "darwin-ios",
+      "displayName": "Darwin - iOS (arm64)",
+      "inherits": "cross-base",
+      "generator": "Xcode",
+      "cacheVariables": {
+        "CMAKE_SYSTEM_NAME": "iOS",
+        "CMAKE_OSX_ARCHITECTURES": "arm64",
+        "CMAKE_OSX_DEPLOYMENT_TARGET": "15.0"
+      },
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Darwin" }
+    },
+
+    {
+      "name": "android-base",
+      "hidden": true,
+      "inherits": "cross-base",
+      "toolchainFile": "$env{ANDROID_NDK_HOME}/build/cmake/android.toolchain.cmake",
+      "cacheVariables": {
+        "ANDROID_PLATFORM": "android-24",
+        "ANDROID_STL": "c++_shared"
+      }
+    },
+    {
+      "name": "android-arm64",
+      "displayName": "Android arm64-v8a",
+      "inherits": "android-base",
+      "cacheVariables": { "ANDROID_ABI": "arm64-v8a" }
+    },
+    {
+      "name": "android-armv7",
+      "displayName": "Android armeabi-v7a",
+      "inherits": "android-base",
+      "cacheVariables": { "ANDROID_ABI": "armeabi-v7a" }
+    },
+    {
+      "name": "android-x86_64",
+      "displayName": "Android x86_64 (emulator)",
+      "inherits": "android-base",
+      "cacheVariables": { "ANDROID_ABI": "x86_64" }
+    },
+
+    {
+      "name": "web-wasm",
+      "displayName": "WebSite (Emscripten / WebAssembly)",
+      "inherits": "cross-base",
+      "toolchainFile": "$env{EMSDK}/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake"
+    }
+  ],
+
+  "buildPresets": [
+    { "name": "windows-x64-debug",   "configurePreset": "windows-x64",   "configuration": "Debug" },
+    { "name": "windows-x64-release", "configurePreset": "windows-x64",   "configuration": "Release" },
+
+    { "name": "unix-debug",   "configurePreset": "unix", "configuration": "Debug" },
+    { "name": "unix-release", "configurePreset": "unix", "configuration": "Release" },
+
+    { "name": "darwin-macos-debug",   "configurePreset": "darwin-macos", "configuration": "Debug" },
+    { "name": "darwin-macos-release", "configurePreset": "darwin-macos", "configuration": "Release" },
+    { "name": "darwin-ios-debug",     "configurePreset": "darwin-ios",   "configuration": "Debug" },
+    { "name": "darwin-ios-release",   "configurePreset": "darwin-ios",   "configuration": "Release" },
+
+    { "name": "android-arm64-debug",     "configurePreset": "android-arm64",  "configuration": "Debug" },
+    { "name": "android-arm64-release",   "configurePreset": "android-arm64",  "configuration": "Release" },
+    { "name": "android-armv7-debug",     "configurePreset": "android-armv7",  "configuration": "Debug" },
+    { "name": "android-armv7-release",   "configurePreset": "android-armv7",  "configuration": "Release" },
+    { "name": "android-x86_64-debug",    "configurePreset": "android-x86_64", "configuration": "Debug" },
+    { "name": "android-x86_64-release",  "configurePreset": "android-x86_64", "configuration": "Release" },
+
+    { "name": "web-wasm-debug",   "configurePreset": "web-wasm", "configuration": "Debug" },
+    { "name": "web-wasm-release", "configurePreset": "web-wasm", "configuration": "Release" }
+  ],
+
+  "testPresets": [
+    {
+      "name": "test-base",
+      "hidden": true,
+      "output": { "outputOnFailure": true }
+    },
+    { "name": "windows-x64-test",  "inherits": "test-base", "configurePreset": "windows-x64",  "configuration": "Debug" },
+    { "name": "unix-test",         "inherits": "test-base", "configurePreset": "unix",         "configuration": "Debug" },
+    { "name": "darwin-macos-test", "inherits": "test-base", "configurePreset": "darwin-macos", "configuration": "Debug" }
+  ]
+}

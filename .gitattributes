@@ -1,0 +1,17 @@
+# Code Files
+*.java text eol=lf
+*.cxx text eol=lf
+*.hxx text eol=lf
+*.mm text eol=lf
+*.m text eol=lf
+
+# Doc Files
+LICENSE text eol=lf
+*.txt text eol=lf
+*.md text eol=lf
+
+# Build Files
+CMakePresets.json text eol=lf
+CMakeLists.txt text eol=lf
+*.gardle text eol=lf
+*.cmake text eol=lf
