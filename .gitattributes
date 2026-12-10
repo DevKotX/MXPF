@@ -14,4 +14,3 @@ LICENSE text eol=lf
 CMakePresets.json text eol=lf
 CMakeLists.txt text eol=lf
 *.gardle text eol=lf
-*.cmake text eol=lf

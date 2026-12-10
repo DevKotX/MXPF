@@ -129,7 +129,8 @@
     {
       "name": "test-base",
       "hidden": true,
-      "output": { "outputOnFailure": true }
+      "output": { "outputOnFailure": true },
+      "execution": { "noTestsAction": "ignore" }
     },
     { "name": "windows-x64-test",  "inherits": "test-base", "configurePreset": "windows-x64",  "configuration": "Debug" },
     { "name": "unix-test",         "inherits": "test-base", "configurePreset": "unix",         "configuration": "Debug" },

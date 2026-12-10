@@ -1,7 +1,14 @@
 # Build Files
+<<<<<<< HEAD
 .build/*
+=======
+**/build/*
+*.dylib
+*.dll
+>>>>>>> fcf50db (Build System (Part 2))
 *.lib
 *.obj
+*.so
 *.a
 *.o
 
