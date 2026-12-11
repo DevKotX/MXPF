@@ -22,8 +22,8 @@ jobs:
       matrix:
         include:
           # Windows
-          - { os: windows-latest, preset: windows-x64, config: Debug,   test: windows-x64-test }
-          - { os: windows-latest, preset: windows-x64, config: Release, test: windows-x64-test }
+          - { os: windows-2022, preset: windows-x64, config: Debug,   test: windows-x64-test }
+          - { os: windows-2022, preset: windows-x64, config: Release, test: windows-x64-test }
 
           # UnixLike
           - { os: ubuntu-latest, preset: unix, config: Debug,   test: unix-test }
