@@ -179,13 +179,13 @@ endif()
 # ------------------------------------------------------------------------------
 if(MXPF_BUILD_TESTS)
   enable_testing()
-  if(EXISTS "${PROJECT_SOURCE_DIR}/tests/CMakeLists.txt")
-    add_subdirectory(tests)
+  if(EXISTS "../Test/CMakeLists.txt")
+    add_subdirectory(Test)
   endif()
 endif()
 
-if(MXPF_BUILD_EXAMPLES AND EXISTS "${PROJECT_SOURCE_DIR}/examples/CMakeLists.txt")
-  add_subdirectory(examples)
+if(MXPF_BUILD_EXAMPLES AND EXISTS "${PROJECT_SOURCE_DIR}/Exam/CMakeLists.txt")
+  add_subdirectory(Exam)
 endif()
 
 # ------------------------------------------------------------------------------
