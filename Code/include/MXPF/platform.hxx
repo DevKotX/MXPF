@@ -45,21 +45,30 @@
   #define MXPF_COMPILER_MSVC 1
 #endif
 
+// Capability macros. Headers always declare the full API; where a capability is
+// missing the functions return ErrorCode::Unsupported (or are not implemented
+// at all on that platform), so check these macros before relying on them.
+#if !defined(MXPF_PLATFORM_WEB)
+  #define MXPF_HAS_PROCESS 1
+  #define MXPF_HAS_SHARED_LIBRARY 1
+  #define MXPF_HAS_SOCKET 1
+  #define MXPF_HAS_MMAP 1
+#endif
+
 namespace MXPF {
 
-/// Name of the platform this build targets: "windows", "android", "darwin", "unix" or "web".
-inline constexpr const char* platform_name() noexcept {
-#if defined(MXPF_PLATFORM_WEB)
-  return "web";
-#elif defined(MXPF_PLATFORM_ANDROID)
-  return "android";
-#elif defined(MXPF_PLATFORM_DARWIN)
-  return "darwin";
-#elif defined(MXPF_PLATFORM_WINDOWS)
-  return "windows";
-#else
-  return "unix";
-#endif
-}
-
+    /// Name of the platform this build targets: "windows", "android", "darwin", "unix" or "web".
+    inline constexpr const char* platform_name() noexcept {
+    #if defined(MXPF_PLATFORM_WEB)
+      return "web";
+    #elif defined(MXPF_PLATFORM_ANDROID)
+      return "android";
+    #elif defined(MXPF_PLATFORM_DARWIN)
+      return "darwin";
+    #elif defined(MXPF_PLATFORM_WINDOWS)
+      return "windows";
+    #else
+      return "unix";
+    #endif
+    }
 }  // namespace mxpf

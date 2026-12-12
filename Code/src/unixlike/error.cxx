@@ -30,6 +30,17 @@ namespace MXPF {
             {ENOTSUP, ErrorCode::Unsupported},
             {EOPNOTSUPP, ErrorCode::Unsupported},
             {EIO, ErrorCode::IoError},
+            {ENOTTY, ErrorCode::Unsupported},
+            {EADDRINUSE, ErrorCode::AddressInUse},
+            {ECONNREFUSED, ErrorCode::ConnectionRefused},
+            {ECONNRESET, ErrorCode::ConnectionReset},
+            {ECONNABORTED, ErrorCode::ConnectionReset},
+            {EPIPE, ErrorCode::BrokenPipe},
+            {ENOSPC, ErrorCode::NoSpace},
+            {EISDIR, ErrorCode::IsADirectory},
+            {ENOTDIR, ErrorCode::NotADirectory},
+            {EMFILE, ErrorCode::TooManyOpenFiles},
+            {ENFILE, ErrorCode::TooManyOpenFiles},
         };
 
     }  // namespace

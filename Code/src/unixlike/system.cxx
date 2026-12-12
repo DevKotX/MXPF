@@ -1,4 +1,3 @@
-
 // Copyright (c) 2026 DevKotX
 #include <MXPF/system.hxx>
 

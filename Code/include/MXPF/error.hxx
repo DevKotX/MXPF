@@ -25,6 +25,14 @@ namespace MXPF {
         Interrupted,
         Unsupported,
         IoError,
+        AddressInUse,
+        ConnectionRefused,
+        ConnectionReset,
+        BrokenPipe,
+        NoSpace,
+        IsADirectory,
+        NotADirectory,
+        TooManyOpenFiles,
     };
 
     constexpr const char* to_string(ErrorCode code) noexcept {
@@ -41,6 +49,14 @@ namespace MXPF {
             case ErrorCode::Interrupted:      return "Interrupted";
             case ErrorCode::Unsupported:      return "Unsupported";
             case ErrorCode::IoError:          return "IoError";
+            case ErrorCode::AddressInUse:     return "AddressInUse";
+            case ErrorCode::ConnectionRefused: return "ConnectionRefused";
+            case ErrorCode::ConnectionReset:  return "ConnectionReset";
+            case ErrorCode::BrokenPipe:       return "BrokenPipe";
+            case ErrorCode::NoSpace:          return "NoSpace";
+            case ErrorCode::IsADirectory:     return "IsADirectory";
+            case ErrorCode::NotADirectory:    return "NotADirectory";
+            case ErrorCode::TooManyOpenFiles: return "TooManyOpenFiles";
         }
         return "Unknown";
     }

@@ -3,7 +3,7 @@
 
 #include <chrono>
 
-#include <MXPF/export>
+#include <MXPF/export.hxx>
 
 namespace MXPF {
 
